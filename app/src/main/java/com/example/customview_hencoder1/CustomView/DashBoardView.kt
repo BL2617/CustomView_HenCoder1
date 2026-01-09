@@ -1,4 +1,4 @@
-package com.example.customview_hencoder1
+package com.example.customview_hencoder1.CustomView
 
 import android.content.Context
 import android.graphics.Canvas
@@ -9,7 +9,7 @@ import android.graphics.PathMeasure
 import android.util.AttributeSet
 import android.util.Log
 import android.view.View
-import com.google.android.material.slider.RangeSlider
+import com.example.customview_hencoder1.dp
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin

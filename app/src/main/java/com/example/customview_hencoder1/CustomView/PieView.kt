@@ -1,8 +1,7 @@
-package com.example.customview_hencoder1
+package com.example.customview_hencoder1.CustomView
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.view.View
 import android.util.AttributeSet
