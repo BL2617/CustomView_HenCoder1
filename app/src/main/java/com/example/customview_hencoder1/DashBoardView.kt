@@ -9,14 +9,16 @@ import android.graphics.PathMeasure
 import android.util.AttributeSet
 import android.util.Log
 import android.view.View
+import com.google.android.material.slider.RangeSlider
 import kotlin.math.cos
+import kotlin.math.min
 import kotlin.math.sin
 
 class DashBoardView(context: Context?, attr: AttributeSet?) : View(context, attr) {
 
     private var paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val RADIUS = 300f.dp
-    private val POINTER_LENGTH = RADIUS * 0.6f
+    private var RADIUS: Float = 0f
+    private var POINTER_LENGTH: Float = 0f
     private val OPEN_ANGEL = 120f
     private val DASH_WIDTH = 4f.dp
     private val DASH_LENGTH = 15f.dp
@@ -40,7 +42,13 @@ class DashBoardView(context: Context?, attr: AttributeSet?) : View(context, attr
             ((height / 2f + POINTER_LENGTH * sin(radian)).toFloat()), paint)
     }
 
+    private fun initLength() {
+        RADIUS = min(width, height).toFloat() / 3f
+        POINTER_LENGTH = RADIUS * 0.6f
+    }
+
     init {
+        initLength()
         paint.strokeWidth = 2f.dp
         paint.style = Paint.Style.STROKE
         dash.addRect(0f, 0f, DASH_WIDTH, DASH_LENGTH, Path.Direction.CW)
@@ -48,6 +56,7 @@ class DashBoardView(context: Context?, attr: AttributeSet?) : View(context, attr
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         path.reset()
+        initLength()
         path.addArc(width / 2f - RADIUS, height / 2f - RADIUS, width / 2f + RADIUS, height / 2f + RADIUS, (90f + OPEN_ANGEL / 2), (360f - OPEN_ANGEL))
         val pathMeasure = PathMeasure(path, false)
         val length = pathMeasure.length

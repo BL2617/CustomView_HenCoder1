@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <com.example.customview_hencoder1.DashBoardView
+    <com.example.customview_hencoder1.PieView
         android:id="@+id/testView1"
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
